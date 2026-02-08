@@ -10,7 +10,7 @@ import lombok.Setter;
 @Entity(name = "jt_user")
 public class User {
     @Id
-    @PrimaryKeyJoinColumn(name = "user_id")
+
     private Long id;
     private String name;
     private String email;

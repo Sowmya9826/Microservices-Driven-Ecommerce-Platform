@@ -8,11 +8,8 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Entity
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class User {
     private String name;
     private String email;
     private String password;
-
 }

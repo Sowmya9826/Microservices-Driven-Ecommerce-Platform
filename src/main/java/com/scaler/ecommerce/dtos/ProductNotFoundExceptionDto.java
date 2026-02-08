@@ -5,6 +5,6 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class ProductNotFoundExceptionDto {
+public class ProductNotFoundExceptionDto extends Throwable {
     public String message;
 }

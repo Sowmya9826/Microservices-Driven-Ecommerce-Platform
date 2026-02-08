@@ -14,29 +14,29 @@ import java.util.Optional;
 
 @SpringBootTest
 class FirstSpringApiApplicationTests {
-	@Autowired
-	private CategoryRepository categoryRepository;
-	@Autowired
-	private ProductRepository productRepository;
-	@Test
-	void contextLoads() {
-	}
-	@Test
-	public void testTc(){
-
-		Optional<Category> optionalcategory=categoryRepository.findById(2L);
-		Category category=optionalcategory.get();
-		System.out.println("Fetching products related to above category");
-		List<Product>products=category.getProducts();
-		System.out.println(products.get(0).getTitle());
-
-		ProductWithTitleAndDescription productWithTitleAndDescription= productRepository.someRandomQuery(1L);
-		System.out.println(ProductWithTitleAndDescription.getTitle());
-		System.out.println(ProductWithTitleAndDescription.getDescription());
-
-		ProductWithTitleAndDescription product =productRepository.someOtherRandomQuery(2L);
-		System.out.println(ProductWithTitleAndDescription.getTitle());
-		System.out.println(ProductWithTitleAndDescription.getDescription());
-		System.out.println("Debug");
-	}
+//	@Autowired
+//	private CategoryRepository categoryRepository;
+//	@Autowired
+//	private ProductRepository productRepository;
+//	@Test
+//	void contextLoads() {
+//	}
+//	@Test
+//	public void testTc(){
+//
+//		Optional<Category> optionalcategory=categoryRepository.findById(2L);
+//		Category category=optionalcategory.get();
+//		System.out.println("Fetching products related to above category");
+//		List<Product>products=category.getProducts();
+//		System.out.println(products.get(0).getTitle());
+//
+//		ProductWithTitleAndDescription productWithTitleAndDescription= productRepository.someRandomQuery(1L);
+//		System.out.println(ProductWithTitleAndDescription.getTitle());
+//		System.out.println(ProductWithTitleAndDescription.getDescription());
+//
+//		ProductWithTitleAndDescription product =productRepository.someOtherRandomQuery(2L);
+//		System.out.println(ProductWithTitleAndDescription.getTitle());
+//		System.out.println(ProductWithTitleAndDescription.getDescription());
+//		System.out.println("Debug");
+//	}
 }

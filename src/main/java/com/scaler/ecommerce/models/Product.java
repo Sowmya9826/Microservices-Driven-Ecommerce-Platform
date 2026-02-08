@@ -18,6 +18,8 @@ public class Product extends BaseModel {
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn
     private Category category;
+    private int qty;
+    private int numberOfOrders;
 
 
 }

@@ -10,28 +10,28 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @ControllerAdvice
 public class ExceptionHandlers {
-    private Object exception;
-
     @ExceptionHandler(ArithmeticException.class)
-    public ResponseEntity<ExceptionDto> handleAirthmeticException(){
+    public ResponseEntity<ExceptionDto> handleArithmeticException() {
         ExceptionDto exceptionDto = new ExceptionDto();
         exceptionDto.setMessage("Something went wrong");
         exceptionDto.setResolution("Nothing can be done");
-        ResponseEntity<ExceptionDto> responseEntity = new ResponseEntity<>(exceptionDto,HttpStatus.INTERNAL_SERVER_ERROR);
+
+        ResponseEntity<ExceptionDto> responseEntity = new ResponseEntity<>(exceptionDto,
+                HttpStatus.INTERNAL_SERVER_ERROR);
         return responseEntity;
     }
-    @ExceptionHandler(ArrayIndexOutOfBoundException.class)
-    public ResponseEntity<Void> handleArrayIndexOutOfBoundException(){
+
+    @ExceptionHandler(ArrayIndexOutOfBoundsException.class)
+    public ResponseEntity<Void> handleArrayIndexOutOfBoundException() {
         ResponseEntity<Void> responseEntity = new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         return responseEntity;
     }
+
     @ExceptionHandler(ProductNotFoundException.class)
-    public ResponseEntity<ProductNotFoundExceptionDto> handleProductNotFoundException(ProductNotFoundException exception){
-        ProductNotFoundExceptionDto productNotFoundExceptionDto = new ProductNotFoundExceptionDto();
+    public ResponseEntity<ProductNotFoundExceptionDto> handleProductNotFoundException(ProductNotFoundException exception) {
+        ProductNotFoundExceptionDto dto = new ProductNotFoundExceptionDto();
+        dto.setMessage("Product with " + exception.getId() + " not found");
 
-
-        productNotFoundExceptionDto.setMessage("Product" + exception.getId() + "not found");
-        ResponseEntity<ProductNotFoundExceptionDto> responseEntity = new ResponseEntity<>(productNotFoundExceptionDto,HttpStatus.NOT_FOUND);
-        return responseEntity;
+        return new ResponseEntity<>(dto, HttpStatus.NOT_FOUND);
     }
 }

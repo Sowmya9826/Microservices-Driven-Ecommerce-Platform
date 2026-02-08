@@ -11,5 +11,5 @@ import lombok.Setter;
 @PrimaryKeyJoinColumn(name = "user_id")
 public class TA extends User {
     private int numberOfSessions;
-    private double rating;
+    private double avgRating;
 }
